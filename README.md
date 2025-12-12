@@ -48,5 +48,20 @@ A full-stack AI chat application inspired by ChatGPT, featuring real-time stream
 
 ---
 
-## 📂 Project Structure
+
+---
+
+## ⚙️ Environment Variables
+
+Create a **.env** inside `/backend`:
+
+1] MONGOOSE_URI
+
+2] JWT_SECRET
+
+3] GeMINI_API_KEY
+
+4] PINECONE_API_KEY
+
+5] PINECONE_INDEX
 
