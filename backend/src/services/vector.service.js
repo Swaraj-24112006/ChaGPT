@@ -4,7 +4,7 @@ const { Pinecone } = require('@pinecone-database/pinecone')
 // Initialize a Pinecone client with your API key
 const pc = new Pinecone({ apiKey: process.env.PINECONE_API_KEY });
 
-const chatgptIndex= pc.Index('chat-gpt');
+const chatgptIndex= pc.Index(process.env.PINECONE_INDEX);
 
 async function createMemory( vector, metadata, messageId ) {
     await chatgptIndex.upsert([

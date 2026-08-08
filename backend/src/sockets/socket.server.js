@@ -15,9 +15,10 @@ const { generateResponse, generateEmbedding } = require('../services/ai.service'
 const cors = require('cors');
 
 async function initserver(httpServer) {
+    const FRONTEND_URL = process.env.FRONTEND_URL || "http://localhost:5173";
     const io = new Server(httpServer, {
         cors: {
-            origin: "http://localhost:5173",
+            origin: FRONTEND_URL,
             methods: ["GET", "POST"],
             credentials: true
         }
@@ -33,7 +34,7 @@ async function initserver(httpServer) {
 
         try {
 
-            const decoded = jwt.verify(cookies.token, process.env.JWT_SECRET_KEY);
+            const decoded = jwt.verify(cookies.token, process.env.JWT_SECRET);
 
             const user = await userModel.findById(decoded.id);
 
