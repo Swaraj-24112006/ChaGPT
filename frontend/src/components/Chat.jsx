@@ -102,7 +102,7 @@ export default function Chat() {
       const title = currentMessage.slice(0, 30) + (currentMessage.length > 30 ? "..." : "");
 
       const res = await axios.post(
-        `${import.meta.env.VITE_API_URL || "http://localhost:3000"}/api/chat`,
+        `${import.meta.env.VITE_API_URL || "https://chagpt-k6jd.onrender.com"}/api/chat`,
         { title },
         { withCredentials: true }
       );

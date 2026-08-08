@@ -56,7 +56,7 @@ export default function AuthForm({ isVisible }) {
     }
 
     if (validate) {
-      axios.post(`${import.meta.env.VITE_API_URL || "http://localhost:3000"}/api/auth/${mode}`, {
+      axios.post(`${import.meta.env.VITE_API_URL || "https://chagpt-k6jd.onrender.com"}/api/auth/${mode}`, {
         email: formData.email,
         fullname: formData.fullName,
         password: formData.password
