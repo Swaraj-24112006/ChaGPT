@@ -55,12 +55,13 @@ export default function Chat() {
     socket.on("ai-response", (responseText) => {
       const modelMessage = {
         role: "model",
-        parts: [{ text: "Sample Response" }]
+        parts: [{ text: responseText }]
       };
       setChatHistory(prev => [...prev, modelMessage]);
+      setIsLoading(false);
     });
 
-    return () => socket.off("ai");
+    return () => socket.off("ai-response");
   }, []);
 
 
@@ -101,7 +102,7 @@ export default function Chat() {
       const title = currentMessage.slice(0, 30) + (currentMessage.length > 30 ? "..." : "");
 
       const res = await axios.post(
-        "http://localhost:3000/api/chat",
+        `${import.meta.env.VITE_API_URL || "http://localhost:3000"}/api/chat`,
         { title },
         { withCredentials: true }
       );
